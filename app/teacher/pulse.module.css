@@ -1,0 +1,16 @@
+/* The class map's only motion: the cell that just received a live attempt pulses once.
+   An outline paints above neighbouring cells, where a box-shadow would be covered. */
+.pulse {
+  animation: pulse 1.4s ease-out;
+}
+
+@keyframes pulse {
+  from {
+    outline: 3px solid var(--color-hypo);
+    outline-offset: 0;
+  }
+  to {
+    outline: 3px solid transparent;
+    outline-offset: 12px;
+  }
+}

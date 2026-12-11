@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Design tokens. Frozen: owned by the lead. Use the Tailwind utilities these generate
+   (bg-paper, text-ink, border-rule, bg-marker, text-hypo, bg-sure, bg-tile-2, font-display ...)
+   and the few component classes below. Do not add new colors or fonts elsewhere. */
+@theme {
+  --color-ink: #1d2b3a; /* text, primary buttons */
+  --color-ink-soft: #52616f; /* secondary text */
+  --color-paper: #f3f6f4; /* page background: cool tracing paper */
+  --color-sheet: #ffffff; /* worksheet surfaces */
+  --color-rule: #d5ded9; /* ruled lines, borders, grid */
+  --color-marker: #fadf63; /* highlighter: the student's own words used as evidence */
+  --color-hypo: #5a3e9b; /* a hypothesis still in play, probes, focus ring */
+  --color-sure: #13806e; /* confirmed rule, correct answer */
+  /* fraction-tile colors for manipulatives and charts, in this order */
+  --color-tile-1: #3f7cac;
+  --color-tile-2: #e9a23b;
+  --color-tile-3: #5ba37a;
+  --color-tile-4: #c2577a;
+}
+
+@theme inline {
+  --font-display: var(--font-zilla), ui-serif, Georgia, serif; /* headings, wordmark, math */
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif; /* body and UI */
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-hypo);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Buttons: primary (.btn) and secondary (.btn-quiet). */
+  .btn,
+  .btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+  }
+  .btn {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.625rem 1.125rem;
+    font-weight: 650;
+    transition: background-color 120ms;
+  }
+  .btn:hover {
+    background: color-mix(in oklab, var(--color-ink) 85%, white);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-quiet {
+    border: 1px solid var(--color-rule);
+    padding: 0.5625rem 1rem;
+    font-weight: 600;
+  }
+  .btn-quiet:hover {
+    background: color-mix(in oklab, var(--color-ink) 5%, transparent);
+  }
+  /* A worksheet surface. */
+  .sheet {
+    background: var(--color-sheet);
+    border: 1px solid var(--color-rule);
+    border-radius: 0.75rem;
+  }
+  /* Text inputs and textareas. */
+  .field {
+    width: 100%;
+    background: var(--color-sheet);
+    border: 1.5px solid var(--color-rule);
+    border-radius: 0.5rem;
+    padding: 0.625rem 0.75rem;
+  }
+  .field:focus {
+    border-color: var(--color-hypo);
+    outline: none;
+  }
+  /* Highlighter stroke over the student's own words (evidence quotes). */
+  .mark {
+    background: linear-gradient(transparent 30%, var(--color-marker) 30% 88%, transparent 88%);
+    padding: 0 0.15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  /* Numbers and expressions. */
+  .math {
+    font-family: var(--font-display);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  /* Graph-paper background for manipulatives and the worksheet area. */
+  .graph {
+    background-color: var(--color-sheet);
+    background-image:
+      linear-gradient(var(--color-rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
